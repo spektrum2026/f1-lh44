@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lewis Hamilton — The Greatest of All Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,700;1,900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --red: #E8001D;
+  --white: #ffffff;
+  --muted: #888888;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --section-alt: #060606;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+#cursor {
+  position: fixed; width: 12px; height: 12px;
+  background: var(--red); border-radius: 50%;
+  pointer-events: none; z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s;
+}
+#cursor-ring {
+  position: fixed; width: 36px; height: 36px;
+  border: 1px solid rgba(232,0,29,0.5); border-radius: 50%;
+  pointer-events: none; z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, opacity 0.2s;
+}
+
+/* HERO */
+#hero {
+  position: relative; width: 100vw; height: 100vh;
+  overflow: hidden; display: flex;
+  align-items: flex-end; padding: 0 6vw 8vh;
+}
+#hero-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+#hero-media img {
+  width: 100%; height: 100%; object-fit: cover;
+  object-position: center top;
+  animation: kenburns 12s ease-in-out infinite alternate;
+}
+@keyframes kenburns {
+  from { transform: scale(1.0); }
+  to   { transform: scale(1.08); }
+}
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.4) 55%, rgba(10,10,10,0.1) 100%),
+    linear-gradient(to right, rgba(232,0,29,0.22) 0%, transparent 55%);
+}
+#hero-figure {
+  position: absolute; right: 5vw; top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: clamp(280px, 38vw, 560px);
+  height: clamp(280px, 38vw, 560px);
+  pointer-events: none; will-change: transform;
+}
+#hero-figure-inner {
+  width: 100%; height: 100%; position: relative;
+  animation: floatFigure 5s ease-in-out infinite;
+}
+@keyframes floatFigure {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-18px); }
+}
+#hero-figure-img {
+  width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 40px 80px rgba(232,0,29,0.35)) drop-shadow(0 0 120px rgba(232,0,29,0.15));
+}
+#hero-figure::before {
+  content: '';
+  position: absolute; bottom: -40px; left: 50%;
+  transform: translateX(-50%);
+  width: 70%; height: 60px;
+  background: radial-gradient(ellipse, rgba(232,0,29,0.4) 0%, transparent 70%);
+  filter: blur(20px); border-radius: 50%;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100% { opacity: 0.6; } 50% { opacity: 1; }
+}
+.hero-content { position: relative; z-index: 4; max-width: 700px; width: 55%; }
+.hero-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: clamp(13px, 1.5vw, 18px); letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--red); opacity: 0;
+  margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;
+}
+.hero-eyebrow::before {
+  content: ''; display: inline-block;
+  width: 40px; height: 2px; background: var(--red); flex-shrink: 0;
+}
+.hero-h1 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  line-height: 0.88; text-transform: uppercase; letter-spacing: -0.01em;
+}
+.hero-name-line {
+  display: block;
+  font-size: clamp(70px, 13vw, 200px);
+  opacity: 0; transform: translateY(80px);
+}
+.hero-sub {
+  font-family: 'Inter', sans-serif; font-weight: 300;
+  font-size: clamp(14px, 1.6vw, 20px); color: rgba(255,255,255,0.65);
+  margin-top: 1.5rem; letter-spacing: 0.05em; opacity: 0;
+}
+.hero-number {
+  position: absolute; right: 6vw; bottom: 6vh;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: clamp(80px, 14vw, 200px);
+  color: transparent; -webkit-text-stroke: 1px rgba(232,0,29,0.25);
+  line-height: 1; z-index: 2; user-select: none;
+}
+.scroll-indicator {
+  position: absolute; bottom: 28px; left: 50%;
+  transform: translateX(-50%); z-index: 5;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px; opacity: 0;
+}
+.scroll-indicator span { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--red), transparent);
+  animation: scrollpulse 1.8s ease-in-out infinite;
+}
+@keyframes scrollpulse {
+  0%,100% { opacity: 0.3; transform: scaleY(0.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* TICKER */
+#stats-bar {
+  background: var(--red); overflow: hidden;
+  padding: 14px 0; position: sticky; top: 0; z-index: 100;
+}
+.ticker-track { display: flex; width: max-content; animation: ticker 22s linear infinite; }
+.ticker-item {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: clamp(14px, 2vw, 18px); letter-spacing: 0.12em;
+  color: var(--white); white-space: nowrap; padding: 0 2.5rem;
+  text-transform: uppercase;
+}
+.ticker-dot { color: rgba(255,255,255,0.5); }
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* SECTIONS */
+section { padding: 120px 6vw; }
+.section-label {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 3rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.section-label::after {
+  content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--red);
+}
+
+/* LEGACY */
+#legacy-section { background: var(--bg); }
+#legacy-grid {
+  display: grid; grid-template-columns: 80px 1fr;
+  gap: 0 4rem; max-width: 1200px; margin: 0 auto;
+}
+.legacy-line-col { position: relative; padding-top: 60px; }
+.legacy-svg-line { position: sticky; top: 80px; width: 2px; height: 500px; }
+.legacy-items { padding-top: 40px; }
+.legacy-item {
+  display: grid; grid-template-columns: 90px 1fr;
+  gap: 0 2rem; margin-bottom: 5rem;
+  opacity: 0; transform: translateX(-40px);
+}
+.legacy-year {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: clamp(28px, 4vw, 52px); line-height: 1;
+  color: var(--muted); padding-top: 4px;
+}
+.legacy-year.champion { color: var(--red); }
+.legacy-item-text h3 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: clamp(18px, 2.5vw, 28px); letter-spacing: 0.02em;
+  margin-bottom: 0.5rem; text-transform: uppercase;
+}
+.legacy-item-text p { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 520px; }
+.champ-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(232,0,29,0.12); border: 1px solid rgba(232,0,29,0.3);
+  color: var(--red); font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+  padding: 3px 10px; text-transform: uppercase; margin-bottom: 8px;
+}
+
+/* ====================================================
+   GALLERY — FIXED: horizontal card strip with tilt
+   ==================================================== */
+#gallery-section { background: var(--section-alt); overflow: hidden; }
+.gallery-heading {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: clamp(48px, 8vw, 100px); line-height: 0.9;
+  text-transform: uppercase; margin-bottom: 4rem;
+}
+
+/* Horizontal scrolling strip */
+.gallery-strip-wrapper {
+  overflow-x: auto; overflow-y: visible;
+  padding: 40px 0 50px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--red) transparent;
+  cursor: grab;
+}
+.gallery-strip-wrapper:active { cursor: grabbing; }
+.gallery-strip {
+  display: flex; gap: 24px;
+  width: max-content; padding: 0 6vw;
+}
+
+/* Individual gallery card */
+.g-card {
+  flex-shrink: 0;
+  width: 260px; height: 340px;
+  position: relative; overflow: hidden;
+  border: 1px solid var(--glass-border);
+  transition: border-color 0.3s, box-shadow 0.3s;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.g-card:hover {
+  border-color: rgba(232,0,29,0.6);
+  box-shadow: 0 20px 60px rgba(232,0,29,0.2), 0 0 0 1px rgba(232,0,29,0.15);
+}
+
+/* Solid colored placeholder with race info — always visible */
+.g-card-bg {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 1.5rem;
+  background: linear-gradient(135deg, #1a0005 0%, #0d0d0d 100%);
+}
+.g-card-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    45deg, transparent, transparent 20px,
+    rgba(232,0,29,0.03) 20px, rgba(232,0,29,0.03) 21px
+  );
+}
+
+/* Actual image on top — hides placeholder when loaded */
+.g-card img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  display: block;
+  transition: transform 0.5s, opacity 0.4s;
+  opacity: 0;
+  z-index: 1;
+}
+.g-card img.loaded { opacity: 1; }
+.g-card:hover img { transform: scale(1.05); }
+
+/* Gradient overlay on image */
+.g-card-overlay {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.g-card:hover .g-card-overlay { opacity: 1; }
+
+/* Caption always visible at bottom */
+.g-card-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  z-index: 3; padding: 1.2rem 1.4rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+}
+.g-card-caption-title {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: white; line-height: 1.3;
+}
+.g-card-caption-year {
+  font-size: 11px; letter-spacing: 0.15em;
+  color: var(--red); margin-top: 3px; font-weight: 600;
+}
+
+/* Race number watermark on placeholder */
+.g-card-number {
+  position: absolute; top: 1rem; right: 1rem; z-index: 1;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: 72px; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px rgba(232,0,29,0.15);
+  user-select: none;
+}
+
+/* Drag hint */
+.dome-hint {
+  text-align: center; margin-top: 1rem;
+  font-size: 12px; letter-spacing: 0.2em;
+  color: var(--muted); text-transform: uppercase;
+}
+
+/* BIO */
+#bio-section { background: var(--bg); position: relative; overflow: hidden; }
+#bio-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(-55deg, transparent, transparent 40px, rgba(232,0,29,0.025) 40px, rgba(232,0,29,0.025) 42px);
+  pointer-events: none;
+}
+.bio-inner {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6rem; align-items: start;
+  max-width: 1200px; margin: 0 auto;
+}
+.bio-quote {
+  font-family: 'Barlow Condensed', sans-serif; font-style: italic;
+  font-weight: 900; font-size: clamp(28px, 4.5vw, 60px);
+  line-height: 1.05; color: var(--red); text-transform: uppercase;
+  position: sticky; top: 120px;
+}
+.bio-quote-attr {
+  display: block; font-family: 'Inter', sans-serif; font-style: normal;
+  font-weight: 400; font-size: 13px; letter-spacing: 0.15em;
+  color: var(--muted); margin-top: 1.5rem; text-transform: none;
+}
+.bio-text-content h2 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: clamp(36px, 5vw, 64px); text-transform: uppercase;
+  line-height: 0.95; margin-bottom: 2rem;
+}
+.bio-text-content p {
+  font-size: 16px; line-height: 1.8; color: rgba(255,255,255,0.7);
+  margin-bottom: 1.4rem; word-spacing: normal; letter-spacing: normal;
+}
+.word-span { display: inline; opacity: 0; transition: opacity 0.3s; }
+.word-span.visible { opacity: 1; }
+
+/* CHAMPIONSHIPS */
+#championships { background: #050505; overflow: hidden; }
+.champ-heading {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: clamp(48px, 8vw, 100px); line-height: 0.9;
+  text-transform: uppercase; margin-bottom: 3rem;
+}
+.champ-scroll-wrapper {
+  overflow-x: auto; padding-bottom: 2rem;
+  scrollbar-width: thin; scrollbar-color: var(--red) transparent;
+}
+.champ-cards { display: flex; gap: 20px; width: max-content; }
+.champ-card {
+  width: 260px; flex-shrink: 0;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  padding: 2.5rem 2rem; position: relative;
+  opacity: 0; transform: rotateY(90deg);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  cursor: none;
+}
+.champ-card:hover {
+  border-color: var(--red);
+  box-shadow: 0 0 30px rgba(232,0,29,0.2), 0 0 60px rgba(232,0,29,0.08);
+  transform: scale(1.03) !important;
+}
+.champ-card-year {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: 72px; line-height: 0.9;
+  color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.15);
+  margin-bottom: 1rem;
+}
+.champ-card:hover .champ-card-year { -webkit-text-stroke: 1px var(--red); }
+.champ-card-team {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 20px; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.4rem;
+}
+.champ-card-car { font-size: 13px; color: var(--muted); letter-spacing: 0.05em; }
+.champ-card-num {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: 13px; letter-spacing: 0.15em; color: var(--red);
+}
+.champ-card-bar {
+  position: absolute; bottom: 0; left: 0;
+  width: 0; height: 2px; background: var(--red); transition: width 0.4s;
+}
+.champ-card:hover .champ-card-bar { width: 100%; }
+
+/* ====================================================
+   BEYOND THE TRACK — FIXED: reliable image loading
+   ==================================================== */
+#beyond { background: var(--bg); }
+.beyond-heading {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: clamp(48px, 8vw, 100px); text-transform: uppercase;
+  line-height: 0.9; margin-bottom: 5rem;
+}
+.beyond-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center; margin-bottom: 7rem;
+}
+.beyond-row.reverse { direction: rtl; }
+.beyond-row.reverse > * { direction: ltr; }
+.beyond-text h3 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: clamp(28px, 4vw, 48px); text-transform: uppercase;
+  line-height: 1; margin-bottom: 1.2rem;
+}
+.beyond-text p { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.65); }
+
+/* Image panel — SVG-based colored art (always renders, no network needed) */
+.beyond-img {
+  overflow: hidden; position: relative; aspect-ratio: 4/3;
+}
+.beyond-img svg {
+  width: 100%; height: 100%; display: block;
+  transition: transform 0.6s;
+}
+.beyond-img:hover svg { transform: scale(1.04); }
+.beyond-img::after {
+  content: ''; position: absolute; inset: 0;
+  border: 1px solid var(--glass-border); pointer-events: none;
+}
+
+/* FOOTER */
+#footer { background: #000; padding: 80px 6vw 40px; text-align: center; overflow: hidden; }
+.footer-lh44 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: clamp(80px, 18vw, 220px); letter-spacing: -0.02em; line-height: 0.9;
+  color: var(--white); display: inline-block; cursor: none; margin-bottom: 3rem; position: relative;
+}
+.footer-lh44::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 3px; background: var(--red);
+  transition: width 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.footer-lh44:hover::after { width: 100%; }
+.footer-social { display: flex; justify-content: center; gap: 2rem; margin-bottom: 3rem; }
+.footer-social a {
+  color: var(--muted); transition: color 0.2s, transform 0.2s;
+  display: flex; align-items: center;
+}
+.footer-social a:hover { color: var(--red); transform: translateY(-3px); }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.2); letter-spacing: 0.1em; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  #hero-figure { width: 260px; height: 260px; right: 2vw; }
+  .hero-content { width: 65%; }
+}
+@media (max-width: 768px) {
+  section { padding: 80px 5vw; }
+  #legacy-grid { grid-template-columns: 1fr; }
+  .legacy-line-col { display: none; }
+  .bio-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .bio-quote { position: static; }
+  .beyond-row, .beyond-row.reverse { grid-template-columns: 1fr; gap: 2rem; direction: ltr; }
+  .champ-card { width: 220px; }
+  #hero-figure { display: none; }
+  .hero-content { width: 100%; }
+}
+@media (max-width: 480px) {
+  .hero-name-line { font-size: 68px; }
+  .g-card { width: 200px; height: 260px; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- HERO -->
+<section id="hero">
+  <div id="hero-media">
+    <img id="hero-img" src="hero.png" alt="Lewis Hamilton">
+  </div>
+  <div class="hero-overlay"></div>
+  <div id="hero-figure">
+    <div id="hero-figure-inner">
+      <img id="hero-figure-img" src="poplewis.png" alt="Lewis Hamilton figure">
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">7× World Champion</div>
+    <h1 class="hero-h1">
+      <span class="hero-name-line" id="hl1">Lewis</span>
+      <span class="hero-name-line" id="hl2">Hamilton</span>
+    </h1>
+    <p class="hero-sub">The Greatest of All Time</p>
+  </div>
+  <div class="hero-number" id="hero-number">0</div>
+  <div class="scroll-indicator" id="scroll-ind">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS TICKER -->
+<div id="stats-bar">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<!-- LEGACY -->
+<section id="legacy-section">
+  <div class="section-label">The Legacy</div>
+  <div id="legacy-grid">
+    <div class="legacy-line-col">
+      <svg class="legacy-svg-line" viewBox="0 0 2 500" preserveAspectRatio="none">
+        <line id="legacy-line" x1="1" y1="0" x2="1" y2="500"
+          stroke="#E8001D" stroke-width="2"
+          stroke-dasharray="500" stroke-dashoffset="500"/>
+      </svg>
+    </div>
+    <div class="legacy-items" id="legacy-items"></div>
+  </div>
+</section>
+
+<!-- ====================================================
+     GALLERY — fixed horizontal strip
+     ==================================================== -->
+<section id="gallery-section">
+  <div class="section-label">On Track</div>
+  <h2 class="gallery-heading">Speed<br>Immortalized</h2>
+  <div class="gallery-strip-wrapper" id="galleryWrapper">
+    <div class="gallery-strip" id="galleryStrip">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+  <p class="dome-hint">Drag to explore · Hover to illuminate</p>
+</section>
+
+<!-- BIO -->
+<section id="bio-section">
+  <div class="bio-inner">
+    <div class="bio-quote" id="bio-quote">
+      "I'm not a quitter.<br>Quitting is<br>not an option."
+      <span class="bio-quote-attr">— Lewis Hamilton</span>
+    </div>
+    <div class="bio-text-content">
+      <div class="section-label">Born to Race</div>
+      <h2>Defying<br>Every Limit</h2>
+      <div id="bio-text">
+        <p style="color:var(--muted);font-size:14px;">Loading biography…</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAMPIONSHIPS -->
+<section id="championships">
+  <div class="section-label">Championships</div>
+  <h2 class="champ-heading">Seven<br>Crowns</h2>
+  <div class="champ-scroll-wrapper">
+    <div class="champ-cards" id="champ-cards"></div>
+  </div>
+</section>
+
+<!-- BEYOND THE TRACK — fixed images -->
+<section id="beyond">
+  <div class="section-label">Beyond the Track</div>
+  <h2 class="beyond-heading">More Than<br>Racing</h2>
+  <div id="beyond-rows"></div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-lh44">LH44</div>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/lewishamilton" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a href="https://twitter.com/LewisHamilton" target="_blank" rel="noopener" aria-label="Twitter/X">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/lewishamilton" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+  </div>
+  <p class="footer-copy">© 2026 Lewis Hamilton Tribute. From Adishwar Seelan & Spektrum</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* CURSOR */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animCursor() {
+  rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+  cursor.style.left = mx + 'px'; cursor.style.top  = my + 'px';
+  ring.style.left   = rx + 'px'; ring.style.top    = ry + 'px';
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a, button, .champ-card, .g-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px'; cursor.style.height = '20px';
+    ring.style.width = '50px'; ring.style.height = '50px'; ring.style.opacity = '0.5';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px'; cursor.style.height = '12px';
+    ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '1';
+  });
+});
+
+/* HERO FIGURE PARALLAX */
+const heroFigure = document.getElementById('hero-figure');
+let figX = 0, figY = 0, figTX = 0, figTY = 0;
+document.addEventListener('mousemove', e => {
+  const nx = (e.clientX / window.innerWidth  - 0.5) * 2;
+  const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+  figTX = nx * 28; figTY = ny * 18;
+});
+(function animFigure() {
+  figX += (figTX - figX) * 0.07; figY += (figTY - figY) * 0.07;
+  if (heroFigure) heroFigure.style.transform =
+    `translateY(-50%) translate(${figX}px, ${figY}px) rotateY(${figX * 0.25}deg) rotateX(${-figY * 0.15}deg)`;
+  requestAnimationFrame(animFigure);
+})();
+
+/* HERO ANIMATION */
+const heroTL = gsap.timeline({ delay: 0.3 });
+heroTL
+  .to('.hero-eyebrow', { y: 0, opacity: 1, duration: 1, ease: 'power3.out' })
+  .to('#hl1',  { y: 0, opacity: 1, duration: 1, ease: 'power3.out' }, '-=0.7')
+  .to('#hl2',  { y: 0, opacity: 1, duration: 1, ease: 'power3.out' }, '-=0.7')
+  .to('.hero-sub', { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, '-=0.5')
+  .to('#scroll-ind', { opacity: 1, duration: 0.6 }, '-=0.3')
+  .to('#hero-figure', { opacity: 1, duration: 1.2, ease: 'power2.out' }, 0.2);
+gsap.set('#hero-figure', { opacity: 0 });
+
+function countUp(el, end, duration) {
+  let start = 0;
+  const step = end / (duration / 16);
+  const timer = setInterval(() => {
+    start = Math.min(start + step, end);
+    el.textContent = Math.round(start);
+    if (start >= end) clearInterval(timer);
+  }, 16);
+}
+setTimeout(() => countUp(document.getElementById('hero-number'), 44, 1800), 800);
+
+/* TICKER */
+const tickerData = '7 CHAMPIONSHIPS · 103 WINS · 104 POLES · 192 PODIUMS · 5765 POINTS';
+const track = document.getElementById('ticker');
+const parts = (tickerData + ' · ' + tickerData + ' · ').split('·').map(s => s.trim()).filter(Boolean);
+const fullParts = [...parts, ...parts, ...parts, ...parts];
+fullParts.forEach(item => {
+  const span = document.createElement('span');
+  span.className = 'ticker-item';
+  span.innerHTML = item + ' <span class="ticker-dot">·</span> ';
+  track.appendChild(span);
+});
+
+/* WIKIPEDIA BIO */
+async function fetchWiki() {
+  try {
+    const res  = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/Lewis_Hamilton');
+    const data = await res.json();
+    renderBio(data.extract || '');
+  } catch(e) {
+    renderBio('Sir Lewis Carl Davidson Hamilton is a British racing driver. He has won a joint-record seven Formula One World Drivers Championship titles. Hamilton holds the records for most wins, pole positions, and podium finishes in Formula One history.');
+  }
+}
+function renderBio(text) {
+  const container = document.getElementById('bio-text');
+  const sentences = text.match(/[^.!?]+[.!?]+\s*/g) || [text];
+  container.innerHTML = '';
+  sentences.slice(0, 3).forEach(sentence => {
+    const p = document.createElement('p');
+    const words = sentence.trim().split(/\s+/);
+    words.forEach((word, wi) => {
+      const span = document.createElement('span');
+      span.className = 'word-span'; span.textContent = word; p.appendChild(span);
+      if (wi < words.length - 1) p.appendChild(document.createTextNode(' '));
+    });
+    container.appendChild(p);
+  });
+  ScrollTrigger.create({
+    trigger: '#bio-section', start: 'top 60%',
+    onEnter: () => {
+      container.querySelectorAll('.word-span').forEach((span, i) => {
+        setTimeout(() => span.classList.add('visible'), i * 35);
+      });
+    }
+  });
+}
+fetchWiki();
+
+/* ====================================================
+   GALLERY — FIXED horizontal strip with tilt on hover
+   ==================================================== */
+const galleryData = [
+  { name: 'Malaysian GP', year: '2016', color: '#1a0005', accent: '#E8001D',
+    img: 'GP-1.png'},
+  { name: 'Bahrain GP', year: '2021', color: '#000d1a', accent: '#0066cc',
+    img: 'bah.jpg' },
+  { name: 'Silverstone GP', year: '2024', color: '#0d1a00', accent: '#33cc00',
+    img: 'silver.png' },
+  { name: 'Belgium GP', year: '2020', color: '#1a0d00', accent: '#ff6600',
+    img: 'belg.jpg' },
+  { name: 'Shangai GP', year: '2026', color: '#001a0d', accent: '#00cc66',
+    img: 'shang.jpg' },
+  { name: 'USA GP', year: '2016', color: '#1a001a', accent: '#cc00cc',
+    img: 'usal.jpg' },
+  { name: 'Canadian GP', year: '2008', color: '#0d0014', accent: '#9900ff',
+    img: 'c2008.jpg' },
+  { name: 'Eifel GP', year: '2020', color: '#001414', accent: '#00cccc',
+    img: 'eif.jpg' },
+];
+
+const galleryStrip = document.getElementById('galleryStrip');
+
+galleryData.forEach((item, i) => {
+  const card = document.createElement('div');
+  card.className = 'g-card';
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(40px)';
+
+  // Placeholder SVG — always visible, styled per card
+  card.innerHTML = `
+    <div class="g-card-bg" style="background: linear-gradient(135deg, ${item.color} 0%, #0d0d0d 100%);">
+      <div class="g-card-number" style="-webkit-text-stroke: 1px ${item.accent}33;">44</div>
+    </div>
+    <img src="${item.img}" alt="${item.name}" loading="lazy">
+    <div class="g-card-overlay"></div>
+    <div class="g-card-caption">
+      <div class="g-card-caption-title">${item.name}</div>
+      <div class="g-card-caption-year" style="color:${item.accent}">${item.year}</div>
+    </div>`;
+
+  // Mark image loaded
+  const img = card.querySelector('img');
+  img.addEventListener('load', () => img.classList.add('loaded'));
+  img.addEventListener('error', () => { /* placeholder stays */ });
+
+  // 3D tilt on mouse move
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width  - 0.5;
+    const ny = (e.clientY - r.top)  / r.height - 0.5;
+    card.style.transform = `perspective(600px) rotateY(${nx * 14}deg) rotateX(${-ny * 10}deg) scale(1.03)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(600px) rotateY(0deg) rotateX(0deg) scale(1)';
+  });
+
+  galleryStrip.appendChild(card);
+
+  // Stagger reveal on scroll
+  ScrollTrigger.create({
+    trigger: '#gallery-section', start: 'top 65%',
+    onEnter: () => {
+      gsap.to(card, { opacity: 1, y: 0, duration: 0.7, delay: i * 0.07, ease: 'power2.out' });
+    }
+  });
+});
+
+/* Drag-to-scroll on gallery */
+const galleryWrapper = document.getElementById('galleryWrapper');
+let isDown = false, startX, scrollLeft;
+galleryWrapper.addEventListener('mousedown', e => {
+  isDown = true; startX = e.pageX - galleryWrapper.offsetLeft;
+  scrollLeft = galleryWrapper.scrollLeft;
+});
+galleryWrapper.addEventListener('mouseleave', () => isDown = false);
+galleryWrapper.addEventListener('mouseup', () => isDown = false);
+galleryWrapper.addEventListener('mousemove', e => {
+  if (!isDown) return;
+  e.preventDefault();
+  const x = e.pageX - galleryWrapper.offsetLeft;
+  galleryWrapper.scrollLeft = scrollLeft - (x - startX);
+});
+
+/* LEGACY */
+const milestones = [
+  { year: '2007', title: 'The Arrival', text: 'Joins McLaren as a rookie and nearly wins the championship in his debut season — the most stunning F1 debut in history.', champ: false },
+  { year: '2008', title: 'First Crown', text: 'Wins the World Championship by a single point on the final corner of the final lap in Brazil. Pure drama.', champ: true },
+  { year: '2014', title: 'Mercedes Dynasty Begins', text: 'Moves to Mercedes and dominates with the new hybrid era, claiming his second title with 11 race wins.', champ: true },
+  { year: '2015', title: 'Back to Back', text: 'Defends his title emphatically, winning 10 races and solidifying his place among the all-time greats.', champ: true },
+  { year: '2017', title: 'The Rivalry', text: "Battles Vettel all season in one of F1's great title fights — and emerges victorious with championship number four.", champ: true },
+  { year: '2018', title: 'Fifth Gear', text: 'Five titles. Joins Schumacher in elite company. Still hungry, still brilliant.', champ: true },
+  { year: '2019', title: 'Sixth Sense', text: 'A sixth World Championship. Only Schumacher had ever done this before. A season of pure dominance.', champ: true },
+  { year: '2020', title: 'The GOAT', text: "Equals Schumacher's seven titles in a pandemic-shortened season, cementing his place as the greatest of all time.", champ: true },
+];
+const legacyContainer = document.getElementById('legacy-items');
+milestones.forEach((m, i) => {
+  const div = document.createElement('div');
+  div.className = 'legacy-item';
+  div.innerHTML = `
+    <div class="legacy-year ${m.champ ? 'champion' : ''}">${m.year}</div>
+    <div class="legacy-item-text">
+      ${m.champ ? '<span class="champ-badge">★ World Champion</span>' : ''}
+      <h3>${m.title}</h3>
+      <p>${m.text}</p>
+    </div>`;
+  legacyContainer.appendChild(div);
+  ScrollTrigger.create({
+    trigger: div, start: 'top 75%',
+    onEnter: () => gsap.to(div, { opacity: 1, x: 0, duration: 0.7, ease: 'power3.out', delay: i * 0.04 })
+  });
+});
+ScrollTrigger.create({
+  trigger: '#legacy-items', start: 'top 80%', end: 'bottom 20%', scrub: 1,
+  onUpdate: self => {
+    const line = document.getElementById('legacy-line');
+    if (line) line.style.strokeDashoffset = 500 * (1 - self.progress);
+  }
+});
+
+/* CHAMPIONSHIPS */
+const champData = [
+  { year: '2008', team: 'McLaren',  car: 'MP4-23',  num: '01' },
+  { year: '2014', team: 'Mercedes', car: 'F1 W05',   num: '02' },
+  { year: '2015', team: 'Mercedes', car: 'F1 W06',   num: '03' },
+  { year: '2017', team: 'Mercedes', car: 'F1 W08',   num: '04' },
+  { year: '2018', team: 'Mercedes', car: 'F1 W09',   num: '05' },
+  { year: '2019', team: 'Mercedes', car: 'F1 W10',   num: '06' },
+  { year: '2020', team: 'Mercedes', car: 'F1 W11',   num: '07' },
+];
+const champContainer = document.getElementById('champ-cards');
+champData.forEach((c, i) => {
+  const card = document.createElement('div');
+  card.className = 'champ-card';
+  card.innerHTML = `
+    <div class="champ-card-num">★ ${c.num}</div>
+    <div class="champ-card-year">${c.year}</div>
+    <div class="champ-card-team">${c.team}</div>
+    <div class="champ-card-car">${c.car}</div>
+    <div class="champ-card-bar"></div>`;
+  champContainer.appendChild(card);
+  ScrollTrigger.create({
+    trigger: '#championships', start: 'top 60%',
+    onEnter: () => gsap.to(card, { rotateY: 0, opacity: 1, duration: 0.8, delay: i * 0.1, ease: 'power3.out' })
+  });
+});
+
+/* ====================================================
+   BEYOND THE TRACK — SVG art panels (always render)
+   ==================================================== */
+
+// Three distinct SVG illustrations — no external images needed
+const beyondSVGs = [
+  // Diversity — abstract human figures
+  `<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+    <rect width="480" height="360" fill="#0d0008"/>
+    <defs>
+      <radialGradient id="bg1" cx="50%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="#3d0010" stop-opacity="0.8"/>
+        <stop offset="100%" stop-color="#0d0008" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="480" height="360" fill="url(#bg1)"/>
+    <!-- Grid lines -->
+    <g stroke="rgba(232,0,29,0.08)" stroke-width="1">
+      <line x1="0" y1="60" x2="480" y2="60"/><line x1="0" y1="120" x2="480" y2="120"/>
+      <line x1="0" y1="180" x2="480" y2="180"/><line x1="0" y1="240" x2="480" y2="240"/>
+      <line x1="0" y1="300" x2="480" y2="300"/>
+      <line x1="80" y1="0" x2="80" y2="360"/><line x1="160" y1="0" x2="160" y2="360"/>
+      <line x1="240" y1="0" x2="240" y2="360"/><line x1="320" y1="0" x2="320" y2="360"/>
+      <line x1="400" y1="0" x2="400" y2="360"/>
+    </g>
+    <!-- Abstract raised fist -->
+    <g fill="none" stroke="#E8001D" stroke-width="2" stroke-linecap="round">
+      <path d="M200 280 L200 180 Q200 160 220 160 L240 160 Q260 160 260 180 L260 200"/>
+      <path d="M220 160 L220 130 Q220 115 235 115 Q250 115 250 130 L250 160"/>
+      <path d="M240 125 L240 105 Q240 90 255 90 Q270 90 270 105 L270 130"/>
+      <path d="M260 130 L260 115 Q260 100 275 100 Q290 100 290 115 L290 200"/>
+      <path d="M200 240 Q180 240 175 260 Q170 280 185 285 L265 285 Q280 285 282 265 Q284 245 265 240"/>
+    </g>
+    <!-- Circles/dots pattern -->
+    <g fill="rgba(232,0,29,0.4)">
+      <circle cx="140" cy="120" r="4"/><circle cx="340" cy="100" r="6"/>
+      <circle cx="380" cy="250" r="3"/><circle cx="100" cy="280" r="5"/>
+      <circle cx="420" cy="160" r="4"/><circle cx="60" cy="180" r="3"/>
+    </g>
+    <!-- Text label -->
+    <text x="240" y="340" text-anchor="middle" fill="rgba(232,0,29,0.5)"
+      font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="11" letter-spacing="4">
+      HAMILTON COMMISSION
+    </text>
+  </svg>`,
+
+  // Sustainability — leaf/nature geometric
+  `<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+    <rect width="480" height="360" fill="#001408"/>
+    <defs>
+      <radialGradient id="bg2" cx="50%" cy="40%" r="55%">
+        <stop offset="0%" stop-color="#003318" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#001408" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="480" height="360" fill="url(#bg2)"/>
+    <!-- Leaf geometric -->
+    <g fill="none" stroke="#00cc66" stroke-width="1.5" stroke-linecap="round" opacity="0.7">
+      <path d="M240 60 Q320 100 300 200 Q280 280 240 300 Q200 280 180 200 Q160 100 240 60Z"/>
+      <path d="M240 60 L240 300"/>
+      <path d="M240 120 Q280 130 300 160"/>
+      <path d="M240 160 Q280 165 295 190"/>
+      <path d="M240 200 Q275 200 290 220"/>
+      <path d="M240 120 Q200 130 180 160"/>
+      <path d="M240 160 Q200 165 185 190"/>
+    </g>
+    <!-- Outer rings -->
+    <circle cx="240" cy="180" r="130" fill="none" stroke="rgba(0,204,102,0.1)" stroke-width="1"/>
+    <circle cx="240" cy="180" r="100" fill="none" stroke="rgba(0,204,102,0.08)" stroke-width="1"/>
+    <!-- Dots -->
+    <g fill="#00cc66" opacity="0.5">
+      <circle cx="120" cy="80" r="3"/><circle cx="380" cy="100" r="4"/>
+      <circle cx="400" cy="280" r="3"/><circle cx="80" cy="260" r="5"/>
+    </g>
+    <text x="240" y="340" text-anchor="middle" fill="rgba(0,204,102,0.5)"
+      font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="11" letter-spacing="4">
+      PLANT-BASED · CLIMATE ADVOCATE
+    </text>
+  </svg>`,
+
+  // Fashion — runway/geometric
+  `<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+    <rect width="480" height="360" fill="#0a0010"/>
+    <defs>
+      <radialGradient id="bg3" cx="60%" cy="40%" r="55%">
+        <stop offset="0%" stop-color="#220033" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#0a0010" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="fashGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#cc00cc"/>
+        <stop offset="100%" stop-color="#E8001D"/>
+      </linearGradient>
+    </defs>
+    <rect width="480" height="360" fill="url(#bg3)"/>
+    <!-- Diamond/runway shapes -->
+    <g fill="none" stroke="url(#fashGrad)" stroke-width="1.5" opacity="0.6">
+      <polygon points="240,60 320,180 240,300 160,180"/>
+      <polygon points="240,90 300,180 240,270 180,180"/>
+      <polygon points="240,120 280,180 240,240 200,180"/>
+    </g>
+    <!-- Diagonal stripes -->
+    <g stroke="rgba(204,0,204,0.06)" stroke-width="1">
+      <line x1="-20" y1="0" x2="480" y2="360"/><line x1="20" y1="0" x2="520" y2="360"/>
+      <line x1="-60" y1="0" x2="440" y2="360"/><line x1="60" y1="0" x2="560" y2="360"/>
+      <line x1="-100" y1="0" x2="400" y2="360"/>
+    </g>
+    <!-- Star/cross accent -->
+    <g stroke="#cc00cc" stroke-width="2" stroke-linecap="round" opacity="0.8">
+      <line x1="240" y1="155" x2="240" y2="165"/><line x1="235" y1="160" x2="245" y2="160"/>
+      <line x1="236" y1="156" x2="244" y2="164"/><line x1="244" y1="156" x2="236" y2="164"/>
+    </g>
+    <circle cx="240" cy="160" r="18" fill="none" stroke="rgba(204,0,204,0.4)" stroke-width="1"/>
+    <g fill="rgba(204,0,204,0.5)">
+      <circle cx="100" cy="100" r="3"/><circle cx="380" cy="80" r="4"/>
+      <circle cx="420" cy="280" r="3"/><circle cx="60" cy="300" r="5"/>
+      <circle cx="360" cy="310" r="3"/>
+    </g>
+    <text x="240" y="340" text-anchor="middle" fill="rgba(204,0,204,0.5)"
+      font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="11" letter-spacing="4">
+      PARIS FASHION WEEK
+    </text>
+  </svg>`
+];
+
+const beyondContent = [
+  {
+    title: 'Diversity & Inclusion',
+    text: 'Hamilton has been a fierce advocate for diversity in Formula One and motorsport at large. He established the Hamilton Commission, a research initiative aimed at improving the representation of Black people in British motorsport. His work has sparked lasting industry change.',
+    svgIndex: 0, reverse: false,
+  },
+  {
+    title: 'Sustainability',
+    text: 'Committed to environmental advocacy, Hamilton adopted a plant-based lifestyle and speaks openly about climate change. His influence extends beyond the track, challenging the sport itself to think more sustainably about its future.',
+    svgIndex: 1, reverse: true,
+  },
+  {
+    title: 'Fashion & Culture',
+    text: 'A fixture at Paris Fashion Week and collaborator with major houses. Hamilton has redefined what it means to be an athlete in the cultural sphere — bold, fearless, and entirely himself.',
+    svgIndex: 2, reverse: false,
+  },
+];
+
+const beyondContainer = document.getElementById('beyond-rows');
+beyondContent.forEach((b, i) => {
+  const row = document.createElement('div');
+  row.className = 'beyond-row' + (b.reverse ? ' reverse' : '');
+  row.innerHTML = `
+    <div class="beyond-text">
+      <h3>${b.title}</h3>
+      <p>${b.text}</p>
+    </div>
+    <div class="beyond-img">${beyondSVGs[b.svgIndex]}</div>`;
+  beyondContainer.appendChild(row);
+
+  const text = row.querySelector('.beyond-text');
+  const img  = row.querySelector('.beyond-img');
+  gsap.set(text, { x: b.reverse ? 60 : -60, opacity: 0 });
+  gsap.set(img,  { x: b.reverse ? -60 : 60, opacity: 0 });
+  ScrollTrigger.create({
+    trigger: row, start: 'top 70%',
+    onEnter: () => {
+      gsap.to(text, { x: 0, opacity: 1, duration: 0.9, ease: 'power3.out' });
+      gsap.to(img,  { x: 0, opacity: 1, duration: 0.9, ease: 'power3.out', delay: 0.15 });
+    }
+  });
+});
+
+/* SECTION REVEALS */
+gsap.utils.toArray('.section-label').forEach(el => {
+  gsap.from(el, { opacity: 0, x: -20, duration: 0.7,
+    scrollTrigger: { trigger: el, start: 'top 85%' } });
+});
+gsap.utils.toArray('.gallery-heading, .champ-heading, .beyond-heading').forEach(el => {
+  gsap.from(el, { opacity: 0, y: 40, duration: 0.9, ease: 'power3.out',
+    scrollTrigger: { trigger: el, start: 'top 80%' } });
+});
+
+console.log('%c LH44 — GOAT MODE ACTIVATED ', 'background:#E8001D;color:white;font-size:18px;font-weight:bold;padding:8px 16px;border-radius:4px;');
+</script>
+</body>
+</html>
